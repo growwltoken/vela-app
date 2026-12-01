@@ -1,6 +1,6 @@
 // Vela's offline shell: the app's own files are kept so it opens without internet, and refreshed in the
 // background whenever there is internet. Answers (Gemini) and accounts (Firebase) always go to the network.
-const CACHE = 'vela-3c5f41ba0b';
+const CACHE = 'vela-8de2501f2f';
 const FILES = ["", "account.js", "app.js", "docs.js", "icon-180.png", "icon-192.png", "icon-512.png", "icon-maskable.png", "index.html", "manifest.webmanifest", "style.css", "vela.png", "web-bridge.js"];
 self.addEventListener('install', (e) => { e.waitUntil(caches.open(CACHE).then((c) => c.addAll(FILES.map((f) => './' + f)))); self.skipWaiting(); });
 self.addEventListener('activate', (e) => { e.waitUntil(caches.keys().then((keys) => Promise.all(keys.filter((k) => k !== CACHE).map((k) => caches.delete(k))))); self.clients.claim(); });
