@@ -28,12 +28,14 @@
     WEAK_PASSWORD: 'Use a password with at least 6 characters.',
     MISSING_PASSWORD: 'Enter your password.',
   };
+  const OFFLINE = 'No internet connection.';
+  const timed = (url, init) => fetch(url, Object.assign({ signal: AbortSignal.timeout(8000) }, init));
   async function call(url, body, form) {
     let r;
     try {
-      r = await fetch(url, form ? { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body }
+      r = await timed(url, form ? { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body }
         : { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
-    } catch (e) { throw new Error('No internet connection.'); }
+    } catch (e) { throw new Error(OFFLINE); }
     const data = await r.json().catch(() => ({}));
     if (!r.ok) {
       const code = ((data.error || {}).message || '').split(' ')[0].split(':')[0];
@@ -62,8 +64,8 @@
   const dec = (f) => { const o = {}; for (const [k, v] of Object.entries(f || {})) o[k] = 'integerValue' in v ? Number(v.integerValue) : v.stringValue; return o; };
   async function fs(method, path, body) {
     let r;
-    try { r = await fetch(DOCS() + path, { method, headers: { Authorization: `Bearer ${await token()}`, 'Content-Type': 'application/json' }, body: body ? JSON.stringify(body) : undefined }); }
-    catch (e) { throw new Error('No internet connection.'); }
+    try { r = await timed(DOCS() + path, { method, headers: { Authorization: `Bearer ${await token()}`, 'Content-Type': 'application/json' }, body: body ? JSON.stringify(body) : undefined }); }
+    catch (e) { throw new Error(OFFLINE); }
     if (r.status === 404) return null;
     if (r.status === 403) { const e = new Error('Not allowed.'); e.denied = true; throw e; }
     if (!r.ok) throw new Error('The account service had a problem. Try again.');
@@ -192,18 +194,39 @@
       me = await myRecord();
       if (!me) { await createRecord(session.name || '', admin ? 'approved' : 'pending'); me = await myRecord(); }
       if (admin && me.status !== 'approved') { await setStatus(session.uid, 'approved'); me.status = 'approved'; }
+      if (me.status !== 'approved' && session.approved) { session.approved = false; save(); }
       if (me.status === 'blocked') { waiting('Access removed', 'The admin turned off your access to Vela. Ask them if you think this is a mistake.'); return; }
       if (me.status !== 'approved') { waiting('Waiting for approval', `Thanks, ${me.name || 'friend'}! The admin needs to approve your account. Tap “Check again” after they tell you it’s done.`); return; }
       overlay.hidden = true;
       touch(session.name ? session.name : null);
-      delete session.name; save();
+      delete session.name;
+      session.approved = true; session.admin = admin; // so Vela still opens here with no internet
+      save();
       document.dispatchEvent(new CustomEvent('vela-account', { detail: { email: session.email, admin } }));
       const go = onReady; onReady = null;
       if (go) go();
     } catch (e) {
       if (/Signed out|TOKEN_EXPIRED|INVALID_REFRESH_TOKEN|USER_NOT_FOUND/i.test(e.message)) { signOut(); return; }
+      if (e.message === OFFLINE && session && session.approved) { letIn(); return; }
       if (manual || !overlay.hidden) { if (!overlay.querySelector('[data-acc="wait"]').hidden) waitError(e.message); else waiting('Can’t check your account', e.message + ' Tap “Check again” when you’re online.'); }
     }
+  }
+  // Opens Vela without checking online (no internet, but this device was approved before).
+  function letIn() {
+    if (overlay) overlay.hidden = true;
+    admin = !!session.admin;
+    document.dispatchEvent(new CustomEvent('vela-account', { detail: { email: session.email, admin, offline: true } }));
+    const go = onReady; onReady = null;
+    if (go) go();
+    // Check again once the internet is back (a blocked account is stopped then).
+    addEventListener('online', () => { if (!onReady) recheck(); }, { once: true });
+  }
+  async function recheck() {
+    try {
+      await token(true);
+      const rec = await myRecord();
+      if (rec && rec.status === 'blocked') { session.approved = false; save(); location.reload(); }
+    } catch (e) { /* still offline */ }
   }
   function signOut() { session = null; save(); admin = false; me = null; location.reload(); }
 
