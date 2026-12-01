@@ -4,7 +4,8 @@
 // the same screens (app.js) talk to it and get the same events back. Answers come from Gemini with the visitor's own
 // key; chats, decks and exams stay in this browser (IndexedDB); photos and documents are read right here.
 (() => {
-  const VERSION = 'web 3.0.1';
+  document.documentElement.classList.add('web'); // before anything draws, so the sign-in screen fits the iPhone too
+  const VERSION = 'web 3.1.0';
   const WEB_URL = location.origin + location.pathname.replace(/[^/]*$/, '');
   const GEMINI_DEFAULT = 'gemini-3.5-flash-lite';
   const API = 'https://generativelanguage.googleapis.com/v1beta/';

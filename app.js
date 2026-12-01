@@ -481,7 +481,7 @@ function whenText(days) { return days <= 0 ? 'today' : days === 1 ? 'tomorrow' :
 
 function renderState() {
   document.documentElement.dataset.theme = settings.theme || 'peach';
-  const web = settings.platform === 'web';
+  const web = settings.platform === 'web' || !!(native && native.isWeb);
   document.documentElement.classList.toggle('web', web);
   // On the web the "Offline AI" tile opens the Gemini settings instead.
   const offlineTile = document.querySelector('[data-goto="models-box"], [data-goto="online-box"]');
