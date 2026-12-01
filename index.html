@@ -1,0 +1,487 @@
+<!doctype html>
+<html lang="en" data-theme="peach">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="dark">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self' data: blob:; connect-src https://generativelanguage.googleapis.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://firestore.googleapis.com; worker-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'">
+  <link rel="manifest" href="manifest.webmanifest">
+  <meta name="theme-color" content="#100e18">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Vela">
+  <meta name="description" content="Vela, your AI study buddy.">
+  <link rel="icon" href="icon-192.png">
+  <link rel="apple-touch-icon" href="icon-180.png">
+  <link rel="stylesheet" href="style.css">
+  <script src="web-bridge.js" defer></script>
+  <script src="docs.js" defer></script>
+  <script src="account.js" defer></script>
+  <script src="app.js" defer></script>
+  <title>Vela</title>
+</head>
+<body>
+  <!-- One line-icon set for the whole app (24 px grid, 1.8 px strokes). -->
+  <svg class="sprite" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h11M4 17h16"/></symbol>
+    <symbol id="i-grid" viewBox="0 0 24 24"><rect x="4" y="4" width="6.5" height="6.5" rx="2"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="2"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="2"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="2"/></symbol>
+    <symbol id="i-speaker" viewBox="0 0 24 24"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z"/><path d="M15.5 9a4 4 0 0 1 0 6M18 6.5a7.5 7.5 0 0 1 0 11"/></symbol>
+    <symbol id="i-sliders" viewBox="0 0 24 24"><path d="M5 7h9M18 7h1M5 12h3M12 12h7M5 17h11M20 17h-1"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="17" r="2"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+    <symbol id="i-mic" viewBox="0 0 24 24"><rect x="9" y="3.5" width="6" height="11" rx="3"/><path d="M6 11.5a6 6 0 0 0 12 0M12 17.5v3"/></symbol>
+    <symbol id="i-up" viewBox="0 0 24 24"><path d="M12 19V6M6.5 11.5 12 6l5.5 5.5"/></symbol>
+    <symbol id="i-stop" viewBox="0 0 24 24"><rect x="7" y="7" width="10" height="10" rx="2.2"/></symbol>
+    <symbol id="i-camera" viewBox="0 0 24 24"><path d="M4 8.5A2.5 2.5 0 0 1 6.5 6h1.8l1.5-2h4.4l1.5 2h1.8A2.5 2.5 0 0 1 20 8.5v8a2.5 2.5 0 0 1-2.5 2.5h-11A2.5 2.5 0 0 1 4 16.5z"/><circle cx="12" cy="12.5" r="3.5"/></symbol>
+    <symbol id="i-image" viewBox="0 0 24 24"><rect x="4" y="4.5" width="16" height="15" rx="3"/><circle cx="9" cy="9.5" r="1.6"/><path d="m4.5 17 4.5-4.5 3.5 3.5 2.5-2.5 4.5 4.5"/></symbol>
+    <symbol id="i-file" viewBox="0 0 24 24"><path d="M7 3.5h6.5L18 8v11a1.5 1.5 0 0 1-1.5 1.5h-9A1.5 1.5 0 0 1 6 19V5A1.5 1.5 0 0 1 7.5 3.5z"/><path d="M13 3.5V8.5h5M9 13h6M9 16.5h4"/></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11"/></symbol>
+    <symbol id="i-copy" viewBox="0 0 24 24"><rect x="8.5" y="8.5" width="11" height="11" rx="2.5"/><path d="M15.5 8.5V6.5A2 2 0 0 0 13.5 4.5h-7a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h2"/></symbol>
+    <symbol id="i-share" viewBox="0 0 24 24"><path d="M12 15V4M7.5 8.5 12 4l4.5 4.5"/><path d="M6 12.5v5A2.5 2.5 0 0 0 8.5 20h7a2.5 2.5 0 0 0 2.5-2.5v-5"/></symbol>
+    <symbol id="i-play" viewBox="0 0 24 24"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z"/><path d="M15.5 9a4 4 0 0 1 0 6"/></symbol>
+    <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M19 12a7 7 0 1 1-2.1-5M19 4.5V8h-3.5"/></symbol>
+    <symbol id="i-pen" viewBox="0 0 24 24"><path d="M5 19l1-4.2L15.5 5.3a1.8 1.8 0 0 1 2.6 0l.6.6a1.8 1.8 0 0 1 0 2.6L9.2 18z"/><path d="M13.5 7.3l3.2 3.2M5 19h14"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></symbol>
+    <symbol id="i-quiz" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="4"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6v.4M12 17h.01"/></symbol>
+    <symbol id="i-cards" viewBox="0 0 24 24"><rect x="7" y="6" width="13" height="14" rx="2.5"/><path d="M4 16V6.5A2.5 2.5 0 0 1 6.5 4H15"/></symbol>
+    <symbol id="i-sparkle" viewBox="0 0 24 24"><path d="M12 3.5l1.8 4.9 4.9 1.8-4.9 1.8L12 16.9l-1.8-4.9-4.9-1.8 4.9-1.8zM18.5 15.5l.8 2 2 .8-2 .8-.8 2-.8-2-2-.8 2-.8z"/></symbol>
+    <symbol id="i-bulb" viewBox="0 0 24 24"><path d="M9 17.5h6M10 20.5h4M8.6 14.5A6 6 0 1 1 15.4 14.5c-.6.5-.9 1.2-.9 2v1h-5v-1c0-.8-.3-1.5-.9-2z"/></symbol>
+    <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c2.5 2.5 3.5 5.3 3.5 8.5s-1 6-3.5 8.5c-2.5-2.5-3.5-5.3-3.5-8.5s1-6 3.5-8.5z"/></symbol>
+    <symbol id="i-calendar" viewBox="0 0 24 24"><rect x="4" y="5.5" width="16" height="14.5" rx="3"/><path d="M4 10h16M8.5 3.5v4M15.5 3.5v4M8 14h2M12 14h2M8 17h2"/></symbol>
+    <symbol id="i-layers" viewBox="0 0 24 24"><path d="m12 4 8.5 4.5L12 13 3.5 8.5z"/><path d="m3.5 12.5 8.5 4.5 8.5-4.5M3.5 16.5 12 21l8.5-4.5"/></symbol>
+    <symbol id="i-chip" viewBox="0 0 24 24"><rect x="6.5" y="6.5" width="11" height="11" rx="2.5"/><rect x="9.5" y="9.5" width="5" height="5" rx="1"/><path d="M9.5 3.5v3M14.5 3.5v3M9.5 17.5v3M14.5 17.5v3M3.5 9.5h3M3.5 14.5h3M17.5 9.5h3M17.5 14.5h3"/></symbol>
+    <symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 19.5s-7.5-4.4-7.5-9.6A4.4 4.4 0 0 1 12 7.2a4.4 4.4 0 0 1 7.5 2.7c0 5.2-7.5 9.6-7.5 9.6z"/></symbol>
+    <symbol id="i-gift" viewBox="0 0 24 24"><rect x="4" y="9" width="16" height="4" rx="1.5"/><path d="M5.5 13v6A1.5 1.5 0 0 0 7 20.5h10a1.5 1.5 0 0 0 1.5-1.5v-6M12 9v11.5M12 9C10.5 5 6.5 5 7.3 7.4 7.8 9 12 9 12 9zm0 0c1.5-4 5.5-4 4.7-1.6C16.2 9 12 9 12 9z"/></symbol>
+    <symbol id="i-chat" viewBox="0 0 24 24"><path d="M5 17.5V7.5A3 3 0 0 1 8 4.5h8a3 3 0 0 1 3 3v6a3 3 0 0 1-3 3H9l-4 3z"/></symbol>
+    <symbol id="i-wave" viewBox="0 0 24 24"><path d="M4 11v2M8 8v8M12 5v14M16 8v8M20 11v2"/></symbol>
+    <symbol id="i-trash" viewBox="0 0 24 24"><path d="M5 7h14M10 7V5h4v2M7 7l1 12.5h8L17 7"/></symbol>
+    <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 4v11M7.5 10.5 12 15l4.5-4.5M5 19.5h14"/></symbol>
+    <symbol id="i-back" viewBox="0 0 24 24"><path d="M14.5 6 8.5 12l6 6"/></symbol>
+    <symbol id="i-next" viewBox="0 0 24 24"><path d="m9.5 6 6 6-6 6"/></symbol>
+    <symbol id="i-bell" viewBox="0 0 24 24"><path d="M6.5 16.5V11a5.5 5.5 0 0 1 11 0v5.5l1.5 1.5H5zM10 20.5h4"/></symbol>
+    <symbol id="i-palette" viewBox="0 0 24 24"><path d="M12 3.5a8.5 8.5 0 0 0 0 17c1.3 0 1.8-1 1.3-2-.6-1.2.2-2.5 1.5-2.5h2.2a3.5 3.5 0 0 0 3.5-3.5C20.5 7.6 16.7 3.5 12 3.5z"/><circle cx="8" cy="11" r="1"/><circle cx="11" cy="7.5" r="1"/><circle cx="15.5" cy="8.5" r="1"/></symbol>
+    <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8.5" r="3.8"/><path d="M4.5 20a7.5 7.5 0 0 1 15 0"/></symbol>
+    <symbol id="i-wifi" viewBox="0 0 24 24"><path d="M3.5 9.5a12 12 0 0 1 17 0M6.5 12.8a7.5 7.5 0 0 1 11 0M9.5 16a3 3 0 0 1 5 0"/><circle cx="12" cy="19" r=".6"/></symbol>
+    <symbol id="i-bolt" viewBox="0 0 24 24"><path d="M13 3.5 5.5 13.5h6l-1 7 7.5-10h-6z"/></symbol>
+    <symbol id="i-cloud" viewBox="0 0 24 24"><path d="M7.5 18.5a4.5 4.5 0 0 1-.7-8.95A6 6 0 0 1 18.3 10a4.3 4.3 0 0 1-.8 8.5z"/></symbol>
+    <symbol id="i-more" viewBox="0 0 24 24"><circle cx="6" cy="12" r="1.2"/><circle cx="12" cy="12" r="1.2"/><circle cx="18" cy="12" r="1.2"/></symbol>
+  </svg>
+
+  <div class="sky" aria-hidden="true"><i></i><i></i><i></i></div>
+  <div class="app" id="app" data-pet="idle">
+    <header class="bar">
+      <button id="menu" type="button" class="icon" aria-label="Chats"><svg class="i"><use href="#i-menu"/></svg></button>
+      <div class="core" aria-hidden="true"><canvas id="ring"></canvas><img src="vela.png" alt="" width="30" height="30"></div>
+      <div class="titles">
+        <h1>Vela</h1>
+        <button id="badge" class="badge" type="button" aria-label="Change which AI answers"><i class="dot" aria-hidden="true"></i><span id="badge-text">Starting…</span><span class="chev" aria-hidden="true">▾</span></button>
+      </div>
+      <div class="bar-actions">
+        <button id="hub" type="button" class="icon" aria-label="Tools"><svg class="i"><use href="#i-grid"/></svg><b id="hub-dot" class="dot-badge" hidden></b></button>
+        <button id="voice" type="button" class="icon" aria-label="Speak replies" aria-pressed="false"><svg class="i"><use href="#i-speaker"/></svg></button>
+        <button id="settings" type="button" class="icon" aria-label="Settings"><svg class="i"><use href="#i-sliders"/></svg></button>
+      </div>
+    </header>
+
+    <div id="update-bar" class="update-bar" hidden>
+      <span class="spark" aria-hidden="true">✨</span>
+      <div><b id="update-title">A new Vela is ready</b><small id="update-note">New features and fixes</small></div>
+      <button id="update-later" type="button" class="link">Later</button>
+      <button id="update-go" type="button" class="button accent small-btn">Update</button>
+    </div>
+
+    <div id="dl-bar" class="dl-bar" hidden>
+      <svg class="i"><use href="#i-download"/></svg>
+      <div><b id="dl-title">Downloading</b><span class="bar-track"><i id="dl-fill"></i></span><small id="dl-note"></small></div>
+    </div>
+
+    <main id="chat" aria-label="Conversation">
+      <section id="welcome" class="welcome">
+        <div class="orbit hero" aria-hidden="true"><canvas id="hero-ring"></canvas><img src="vela.png" alt="" width="96" height="96"></div>
+        <p class="hello" id="hello">Hello</p>
+        <h2 id="welcome-title">What’s on your mind?</h2>
+        <p id="welcome-note">Connect an AI to start chatting.</p>
+        <div id="glance" class="glance"></div>
+        <button id="connect" type="button" class="button accent">Set up AI <svg class="i"><use href="#i-next"/></svg></button>
+        <div id="cards" class="cards">
+          <button type="button" class="card" data-act="camera"><span class="tile-icon t1"><svg class="i"><use href="#i-camera"/></svg></span><span>Snap &amp; ask</span><small>Homework, pages, anything</small></button>
+          <button type="button" class="card" data-act="file"><span class="tile-icon t2"><svg class="i"><use href="#i-file"/></svg></span><span>Ask a document</span><small>PDF, Word, slides, notes</small></button>
+          <button type="button" class="card" data-tool="homework"><span class="tile-icon t3"><svg class="i"><use href="#i-pen"/></svg></span><span>Homework help</span><small>Hints first, then steps</small></button>
+          <button type="button" class="card" data-act="talk"><span class="tile-icon t4"><svg class="i"><use href="#i-wave"/></svg></span><span>Talk hands-free</span><small>Just speak, I answer</small></button>
+        </div>
+        <button id="all-tools" type="button" class="link more-tools">All tools <svg class="i"><use href="#i-next"/></svg></button>
+      </section>
+      <div id="messages" class="messages"></div>
+    </main>
+
+    <footer class="dock">
+      <p id="status" role="status" hidden></p>
+      <div id="tools" class="tools" role="toolbar" aria-label="Study tools">
+        <button type="button" class="tool" data-tool="summary"><svg class="i"><use href="#i-sparkle"/></svg>Summarize</button>
+        <button type="button" class="tool" data-tool="explain"><svg class="i"><use href="#i-bulb"/></svg>Explain</button>
+        <button type="button" class="tool" data-tool="homework"><svg class="i"><use href="#i-pen"/></svg>Homework</button>
+        <button type="button" class="tool" data-tool="quiz"><svg class="i"><use href="#i-quiz"/></svg>Quiz me</button>
+        <button type="button" class="tool" data-tool="cards"><svg class="i"><use href="#i-cards"/></svg>Flashcards</button>
+        <button type="button" class="tool" data-tool="translate"><svg class="i"><use href="#i-globe"/></svg>Translate</button>
+      </div>
+      <div id="doc" class="attach doc" hidden>
+        <span class="tile-icon t2 small"><svg class="i"><use href="#i-file"/></svg></span>
+        <span class="attach-text"><b id="doc-name">Document</b><small id="doc-note">Vela uses it in this chat</small></span>
+        <button id="drop-doc" type="button" class="icon small" aria-label="Remove document"><svg class="i"><use href="#i-x"/></svg></button>
+      </div>
+      <div id="attach" class="attach" hidden>
+        <img id="thumb" alt="Photo to ask about">
+        <span id="attach-note" class="attach-text">Photo ready. Ask about it, or just send.</span>
+        <button id="drop-photo" type="button" class="icon small" aria-label="Remove photo"><svg class="i"><use href="#i-x"/></svg></button>
+      </div>
+      <form id="composer" class="composer">
+        <button id="plus" type="button" class="icon round" aria-label="Add a photo or file"><svg class="i"><use href="#i-plus"/></svg></button>
+        <div class="field">
+          <button id="tool-chip" type="button" class="tool-chip" hidden></button>
+          <textarea id="draft" rows="1" placeholder="Message Vela" maxlength="8000" aria-label="Message Vela"></textarea>
+        </div>
+        <button id="mic" type="button" class="icon round" aria-label="Dictate a message"><svg class="i"><use href="#i-mic"/></svg></button>
+        <button id="talk" type="button" class="icon round talk" aria-label="Talk hands-free"><span aria-hidden="true" class="wave"><i></i><i></i><i></i><i></i></span></button>
+        <button id="send" type="submit" aria-label="Send message" class="send"><svg class="i"><use href="#i-up"/></svg></button>
+        <button id="stop" type="button" aria-label="Stop reply" class="send" hidden><svg class="i"><use href="#i-stop"/></svg></button>
+      </form>
+    </footer>
+  </div>
+
+  <div id="scrim" class="scrim" hidden></div>
+
+  <aside id="drawer" class="drawer" aria-label="Chats" hidden>
+    <div class="drawer-head"><h3>Chats</h3><button id="drawer-close" type="button" class="icon small" aria-label="Close chats"><svg class="i"><use href="#i-x"/></svg></button></div>
+    <button id="new-chat" type="button" class="button accent new-chat"><svg class="i"><use href="#i-plus"/></svg>New chat</button>
+    <input id="chat-search" class="chat-search" type="search" placeholder="Search chats" autocomplete="off" spellcheck="false" aria-label="Search chats">
+    <div id="chat-list" class="chat-list"></div>
+    <button id="share-chat" type="button" class="button quiet"><svg class="i"><use href="#i-share"/></svg>Share this chat</button>
+  </aside>
+
+  <section id="add-sheet" class="mini-sheet" aria-label="Add" hidden>
+    <h3>Add to your message</h3>
+    <div class="sheet-row three">
+      <button type="button" class="big-choice" data-photo="camera"><span class="tile-icon t1"><svg class="i"><use href="#i-camera"/></svg></span>Camera</button>
+      <button type="button" class="big-choice" data-photo="gallery"><span class="tile-icon t5"><svg class="i"><use href="#i-image"/></svg></span>Gallery</button>
+      <button type="button" class="big-choice" data-pick="file"><span class="tile-icon t2"><svg class="i"><use href="#i-file"/></svg></span>Document</button>
+    </div>
+    <p class="hint">Documents: PDF, Word, PowerPoint or text. Vela keeps the document in this chat so you can ask many questions about it.</p>
+  </section>
+
+  <section id="lang-sheet" class="mini-sheet" aria-label="Translate to" hidden>
+    <h3>Translate to</h3>
+    <div class="chips" id="lang-chips"></div>
+  </section>
+
+  <section id="quick" class="mini-sheet" aria-label="Choose the AI" hidden>
+    <h3>Who answers</h3>
+    <div class="seg" id="quick-mode" role="radiogroup" aria-label="Answer mode">
+      <button type="button" data-mode="auto" role="radio">Auto</button>
+      <button type="button" data-mode="online" role="radio">Online</button>
+      <button type="button" data-mode="offline" role="radio">Offline</button>
+    </div>
+    <p class="hint" id="quick-hint"></p>
+    <div class="quick-group">
+      <div class="group-head"><h4><svg class="i"><use href="#i-cloud"/></svg>Online model</h4><button type="button" class="link" data-quick-load="online">Load list</button></div>
+      <div class="chips" id="quick-online"></div>
+    </div>
+    <div class="quick-group">
+      <div class="group-head"><h4><svg class="i"><use href="#i-chip"/></svg>Offline model</h4><button type="button" class="link" id="quick-models">Manage</button></div>
+      <div class="chips" id="quick-offline"></div>
+    </div>
+  </section>
+
+  <section id="talk-view" class="talk-view" aria-label="Talk mode" hidden>
+    <div class="talk-orb"><canvas id="talk-ring"></canvas><img src="vela.png" alt="" width="110" height="110"></div>
+    <p id="talk-state" class="talk-state">Starting…</p>
+    <p id="talk-caption" class="talk-caption" aria-live="polite"></p>
+    <p class="hint">Say “stop” or tap End when you’re done.</p>
+    <button id="talk-end" type="button" class="button quiet">End</button>
+  </section>
+
+  <!-- ============================================================ Tools -->
+  <section id="hub-page" class="page" aria-labelledby="hub-title" hidden>
+    <div class="sheet">
+      <header class="page-head"><button type="button" class="icon" data-close aria-label="Back"><svg class="i"><use href="#i-back"/></svg></button><div><h2 id="hub-title" tabindex="-1">Tools</h2><p>Everything Vela can do</p></div></header>
+      <h4 class="section-title">Ask</h4>
+      <div class="tiles">
+        <button type="button" class="tile" data-act="camera"><span class="tile-icon t1"><svg class="i"><use href="#i-camera"/></svg></span><b>Snap &amp; ask</b></button>
+        <button type="button" class="tile" data-act="gallery"><span class="tile-icon t5"><svg class="i"><use href="#i-image"/></svg></span><b>Photo</b></button>
+        <button type="button" class="tile" data-act="file"><span class="tile-icon t2"><svg class="i"><use href="#i-file"/></svg></span><b>Document</b></button>
+        <button type="button" class="tile" data-act="talk"><span class="tile-icon t4"><svg class="i"><use href="#i-wave"/></svg></span><b>Talk</b></button>
+        <button type="button" class="tile" data-tool="translate"><span class="tile-icon t6"><svg class="i"><use href="#i-globe"/></svg></span><b>Translate</b></button>
+        <button type="button" class="tile" data-act="new"><span class="tile-icon t3"><svg class="i"><use href="#i-chat"/></svg></span><b>New chat</b></button>
+      </div>
+      <h4 class="section-title">Study</h4>
+      <div class="tiles">
+        <button type="button" class="tile" data-tool="homework"><span class="tile-icon t3"><svg class="i"><use href="#i-pen"/></svg></span><b>Homework</b></button>
+        <button type="button" class="tile" data-tool="quiz"><span class="tile-icon t1"><svg class="i"><use href="#i-quiz"/></svg></span><b>Quiz me</b></button>
+        <button type="button" class="tile" data-tool="cards"><span class="tile-icon t5"><svg class="i"><use href="#i-cards"/></svg></span><b>Flashcards</b></button>
+        <button type="button" class="tile" data-tool="summary"><span class="tile-icon t6"><svg class="i"><use href="#i-sparkle"/></svg></span><b>Summarize</b></button>
+        <button type="button" class="tile" data-tool="explain"><span class="tile-icon t4"><svg class="i"><use href="#i-bulb"/></svg></span><b>Explain</b></button>
+        <button type="button" class="tile" data-page="decks-page"><span class="tile-icon t2"><svg class="i"><use href="#i-layers"/></svg></span><b>My decks</b><small id="hub-due"></small></button>
+      </div>
+      <h4 class="section-title">Vela</h4>
+      <div class="tiles">
+        <button type="button" class="tile" data-goto="models-box"><span class="tile-icon t5"><svg class="i"><use href="#i-chip"/></svg></span><b>Offline AI</b></button>
+        <button type="button" class="tile" data-goto="you-box"><span class="tile-icon t1"><svg class="i"><use href="#i-heart"/></svg></span><b>Personality</b></button>
+        <button type="button" class="tile" data-goto="theme-box"><span class="tile-icon t6"><svg class="i"><use href="#i-palette"/></svg></span><b>Themes</b></button>
+        <button type="button" class="tile" data-act="share-app"><span class="tile-icon t4"><svg class="i"><use href="#i-gift"/></svg></span><b>Share Vela</b></button>
+        <button type="button" class="tile" data-page="planner-page"><span class="tile-icon t3"><svg class="i"><use href="#i-calendar"/></svg></span><b>Planner</b><small id="hub-exam"></small></button>
+        <button type="button" class="tile" data-act="settings"><span class="tile-icon t2"><svg class="i"><use href="#i-sliders"/></svg></span><b>Settings</b></button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================ Decks -->
+  <section id="decks-page" class="page" aria-labelledby="decks-title" hidden>
+    <div class="sheet">
+      <header class="page-head"><button type="button" class="icon" data-close aria-label="Back"><svg class="i"><use href="#i-back"/></svg></button><div><h2 id="decks-title" tabindex="-1">My decks</h2><p id="decks-sub">Flashcards that come back when you’re about to forget</p></div></header>
+      <div id="deck-list" class="list"></div>
+      <button id="new-deck" type="button" class="button quiet"><svg class="i"><use href="#i-cards"/></svg>Make new flashcards</button>
+    </div>
+    <div id="review" class="review" hidden>
+      <header class="page-head"><button id="review-close" type="button" class="icon" aria-label="Stop review"><svg class="i"><use href="#i-x"/></svg></button><div><h2 id="review-title">Review</h2><p id="review-count"></p></div></header>
+      <div class="review-track"><i id="review-fill"></i></div>
+      <button id="review-card" type="button" class="review-card"><span class="inner"><span class="face front" id="review-front"></span><span class="face back" id="review-back"></span></span></button>
+      <p id="review-hint" class="hint center">Tap the card to see the answer</p>
+      <div id="grades" class="grades" hidden>
+        <button type="button" data-grade="0" class="g0">Again<small>soon</small></button>
+        <button type="button" data-grade="1" class="g1">Hard<small>tomorrow</small></button>
+        <button type="button" data-grade="2" class="g2">Good<small>in days</small></button>
+        <button type="button" data-grade="3" class="g3">Easy<small>later</small></button>
+      </div>
+      <div id="review-done" class="done-box" hidden><b>🎉</b><h3>Deck done!</h3><p class="hint">Vela will bring these cards back right before you’d forget them.</p><button id="review-finish" type="button" class="button accent">Back to decks</button></div>
+    </div>
+  </section>
+
+  <!-- ============================================================ Planner -->
+  <section id="planner-page" class="page" aria-labelledby="planner-title" hidden>
+    <div class="sheet">
+      <header class="page-head"><button type="button" class="icon" data-close aria-label="Back"><svg class="i"><use href="#i-back"/></svg></button><div><h2 id="planner-title" tabindex="-1">Planner</h2><p>Exams and study reminders</p></div></header>
+      <div id="exam-list" class="list"></div>
+      <form id="exam-form" class="card-box form">
+        <h3><svg class="i"><use href="#i-calendar"/></svg>Add an exam</h3>
+        <label>What <input id="exam-title" type="text" maxlength="60" placeholder="Biology quiz" autocomplete="off"></label>
+        <label>When <input id="exam-date" type="date"></label>
+        <button type="submit" class="button accent">Add exam</button>
+      </form>
+      <div class="card-box form android-only">
+        <div class="row-between"><h3><svg class="i"><use href="#i-bell"/></svg>Daily study reminder</h3><label class="switch"><input id="remind-on" type="checkbox"><span></span></label></div>
+        <label id="remind-time-row">Time <input id="remind-time" type="time" value="19:00"></label>
+        <p class="hint">A notification with your due flashcards and how many days until your next exam.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================ Users (admin) -->
+  <section id="admin-page" class="page" aria-labelledby="admin-title" hidden>
+    <div class="sheet">
+      <header class="page-head"><button type="button" class="icon" data-close aria-label="Back"><svg class="i"><use href="#i-back"/></svg></button><div><h2 id="admin-title" tabindex="-1">Users</h2><p id="admin-sub">Who can use Vela</p></div></header>
+      <div class="seg" id="admin-tabs" role="radiogroup" aria-label="Show">
+        <button type="button" data-tab="pending" role="radio">Waiting</button>
+        <button type="button" data-tab="approved" role="radio">Approved</button>
+        <button type="button" data-tab="blocked" role="radio">Blocked</button>
+      </div>
+      <div id="user-list" class="list"></div>
+      <button id="admin-refresh" type="button" class="button quiet"><svg class="i"><use href="#i-refresh"/></svg>Refresh</button>
+      <p class="hint center">You see who signed up, not their chats: those stay private on each person’s phone.</p>
+    </div>
+  </section>
+
+  <!-- ============================================================ Settings -->
+  <section id="settings-page" class="page" aria-labelledby="settings-title" hidden>
+    <div class="sheet">
+      <header class="page-head"><button type="button" class="icon" data-close aria-label="Back"><svg class="i"><use href="#i-back"/></svg></button><div><h2 id="settings-title" tabindex="-1">Settings</h2><p>Your AI, online and offline</p></div></header>
+
+      <div class="card-box" id="account-box" hidden>
+        <h3><svg class="i"><use href="#i-user"/></svg>Your account</h3>
+        <p class="hint">Signed in as <b id="account-email"></b></p>
+        <div class="row-buttons">
+          <button id="open-admin" type="button" class="button accent" hidden><svg class="i"><use href="#i-user"/></svg>Users<span id="admin-waiting"></span></button>
+          <button id="sign-out" type="button" class="button quiet">Sign out</button>
+        </div>
+      </div>
+
+      <div class="card-box android-only" id="models-box">
+        <h3><svg class="i"><use href="#i-chip"/></svg>Offline AI <small id="phone-note"></small></h3>
+        <p class="hint">Runs on your phone, no internet needed. Download once, then use it anywhere.</p>
+        <div id="model-list" class="model-list"></div>
+        <div class="row-between"><span class="switch-label"><svg class="i"><use href="#i-wifi"/></svg>Download only on Wi‑Fi</span><label class="switch"><input id="wifi-only" type="checkbox" checked><span></span></label></div>
+      </div>
+
+      <form id="connection" class="form">
+        <div class="card-box android-only">
+          <h3><svg class="i"><use href="#i-bolt"/></svg>Who answers</h3>
+          <div class="seg" role="radiogroup" aria-label="Answer mode">
+            <label><input type="radio" name="mode" value="auto" checked><span>Auto</span></label>
+            <label><input type="radio" name="mode" value="online"><span>Online</span></label>
+            <label><input type="radio" name="mode" value="offline"><span>Offline</span></label>
+          </div>
+          <p class="hint" id="mode-hint"></p>
+        </div>
+
+        <div class="card-box" id="online-box">
+          <h3><svg class="i"><use href="#i-cloud"/></svg>Online AI</h3>
+          <div class="seg android-only" role="radiogroup" aria-label="Online AI">
+            <label><input type="radio" name="provider" value="gemini" checked><span>Gemini</span></label>
+            <label><input type="radio" name="provider" value="ollama"><span>Ollama on PC</span></label>
+          </div>
+          <div id="gemini-fields">
+            <label>Gemini API key <input id="key" type="password" maxlength="256" autocomplete="off" spellcheck="false"></label>
+            <label id="remove-row" class="check" hidden><input id="remove-key" type="checkbox"> Remove saved key</label>
+            <label>Model <input id="gemini-model" type="text" maxlength="120" autocomplete="off" spellcheck="false"></label>
+            <div class="load"><button type="button" class="link" data-load="gemini">Load Gemini models</button></div>
+            <div class="chips" id="gemini-models"></div>
+            <p class="hint">Free key: aistudio.google.com → Get API key. It stays encrypted on this phone.</p>
+          </div>
+          <div id="pc-fields" hidden>
+            <label>PC address <input id="pc-server" type="url" placeholder="http://192.168.1.20:11434" maxlength="180" autocomplete="off" spellcheck="false"></label>
+            <label>Model <input id="pc-model" type="text" maxlength="120" autocomplete="off" spellcheck="false" placeholder="kimi-k2.6:cloud"></label>
+            <div class="load"><button type="button" class="link" data-load="pc">Load models from PC</button></div>
+            <div class="chips" id="pc-models"></div>
+            <p class="hint">Works on the same Wi-Fi as your PC, with Ollama allowed on the network.</p>
+          </div>
+        </div>
+
+        <details class="card-box advanced-box android-only">
+          <summary><svg class="i"><use href="#i-sliders"/></svg>More offline options</summary>
+          <div class="speed">
+            <p class="speed-title">Offline speed <small>(CPU threads)</small></p>
+            <div class="seg" id="threads" role="radiogroup" aria-label="CPU threads">
+              <button type="button" data-threads="2" role="radio">2</button>
+              <button type="button" data-threads="3" role="radio">3</button>
+              <button type="button" data-threads="4" role="radio">4</button>
+              <button type="button" data-threads="6" role="radio">6</button>
+              <button type="button" data-threads="0" role="radio">Auto</button>
+            </div>
+            <p class="hint">6 is usually fastest. Each offline reply shows its speed (tok/s).</p>
+          </div>
+          <div class="seg" id="engine-pick" role="radiogroup" aria-label="Offline engine">
+            <button type="button" data-engine="builtin" role="radio">Built-in (fast)</button>
+            <button type="button" data-engine="ollama" role="radio">Ollama in Termux</button>
+          </div>
+          <div id="engine-builtin" class="engine-box">
+            <p id="engine-status" class="engine-status">No model yet</p>
+            <div class="import-bar" id="import-bar" hidden><i id="import-fill"></i></div>
+            <div class="row-buttons"><button id="import-model" type="button" class="button quiet">Import model file</button><button id="import-vision" type="button" class="button quiet">Import photo reader</button></div>
+            <p class="hint">For your own .gguf files. To reuse Ollama’s gemma3:4b from Termux, run these there (tap a line to copy it), then import from Downloads:</p>
+            <code class="cmd">termux-setup-storage</code>
+            <code class="cmd">cp ~/.ollama/models/blobs/sha256-f06e91e18fc74295d0c781bf91622508c75655e2c18ed869d52447ffe1e667e1 ~/storage/downloads/gemma3-4b.gguf</code>
+            <code class="cmd">cp ~/.ollama/models/blobs/sha256-7a50f9607a47389c028f2598c1f2d3e23b61913b4ce3c4a9eaaca62de1b9e098 ~/storage/downloads/gemma3-4b-vision.gguf</code>
+          </div>
+          <div id="engine-ollama" class="engine-box">
+            <label>Model <input id="offline-model" type="text" maxlength="120" autocomplete="off" spellcheck="false" placeholder="gemma3:4b"></label>
+            <div class="load"><button type="button" class="link" data-load="phone">Load models on this phone</button></div>
+            <div class="chips" id="phone-models"></div>
+            <label>Ollama address <input id="offline-server" type="url" maxlength="180" autocomplete="off" spellcheck="false" placeholder="http://127.0.0.1:11434"></label>
+            <p class="hint">Start it in Termux with <code>ollama serve &amp;</code>. Android slows Termux down while Vela is on screen, so Built-in is much faster.</p>
+          </div>
+        </details>
+
+        <p id="form-error" class="error" role="alert" hidden></p>
+        <button id="save" type="submit" class="button accent">Save AI settings</button>
+      </form>
+
+      <div class="card-box form" id="you-box">
+        <h3><svg class="i"><use href="#i-heart"/></svg>You &amp; Vela</h3>
+        <label>Your name <input id="your-name" type="text" maxlength="40" placeholder="So Vela can greet you" autocomplete="off"></label>
+        <p class="field-title">Personality</p>
+        <div class="seg wrap" id="persona" role="radiogroup" aria-label="Personality">
+          <button type="button" data-persona="balanced" role="radio">Balanced</button>
+          <button type="button" data-persona="tutor" role="radio">Tutor</button>
+          <button type="button" data-persona="friend" role="radio">Friend</button>
+          <button type="button" data-persona="short" role="radio">Short</button>
+        </div>
+        <p class="hint" id="persona-hint"></p>
+        <p class="field-title">Reply language</p>
+        <div class="seg wrap" id="lang" role="radiogroup" aria-label="Reply language">
+          <button type="button" data-lang="auto" role="radio">Auto</button>
+          <button type="button" data-lang="en" role="radio">English</button>
+          <button type="button" data-lang="tl" role="radio">Filipino</button>
+          <button type="button" data-lang="taglish" role="radio">Taglish</button>
+        </div>
+        <div class="row-between"><span class="switch-label"><svg class="i"><use href="#i-speaker"/></svg>Read replies aloud</span><label class="switch"><input id="speak-on" type="checkbox"><span></span></label></div>
+      </div>
+
+      <div class="card-box" id="theme-box">
+        <h3><svg class="i"><use href="#i-palette"/></svg>Theme</h3>
+        <div class="swatches" id="themes">
+          <button type="button" data-theme="peach" aria-label="Peach"><i></i><span>Peach</span></button>
+          <button type="button" data-theme="ocean" aria-label="Ocean"><i></i><span>Ocean</span></button>
+          <button type="button" data-theme="mint" aria-label="Mint"><i></i><span>Mint</span></button>
+          <button type="button" data-theme="grape" aria-label="Grape"><i></i><span>Grape</span></button>
+          <button type="button" data-theme="rose" aria-label="Rose"><i></i><span>Rose</span></button>
+        </div>
+      </div>
+
+      <div class="card-box share-box">
+        <h3><svg class="i"><use href="#i-gift"/></svg>Share Vela with friends</h3>
+        <p class="hint" id="share-hint">Sends a link that works in Messenger, Gmail and any chat: Android phones get the app, iPhones open Vela in Safari. It always gives the newest Vela, and it sets itself up for them.</p>
+        <div class="row-buttons">
+          <button id="share-app" type="button" class="button accent"><svg class="i"><use href="#i-share"/></svg>Share link</button>
+          <button id="share-file" type="button" class="button quiet android-only"><svg class="i"><use href="#i-download"/></svg>Send file</button>
+        </div>
+        <p class="hint">App file: for Quick Share or Bluetooth. Messenger and Gmail block app files, so use the link there.</p>
+      </div>
+
+      <div class="local-data"><div><h3>Chat history</h3><p>Stored only on this phone.</p></div><button id="clear" type="button" class="button quiet">Clear history</button></div>
+
+      <div class="card-box">
+        <h3>About Vela</h3>
+        <p class="hint" id="about-version">Version</p>
+        <details class="advanced android-only"><summary>Update pass</summary>
+          <label class="pass-label">GitHub update pass <input id="update-pass" type="password" maxlength="260" autocomplete="off" spellcheck="false" placeholder="github_pat_…"></label>
+          <button id="save-pass" type="button" class="button quiet">Save pass</button>
+        </details>
+        <button id="check-update" type="button" class="button quiet android-only"><svg class="i"><use href="#i-refresh"/></svg>Check for updates</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================ First-time setup -->
+  <section id="onboard" class="onboard" aria-label="Set up Vela" hidden>
+    <div class="ob-step" data-step="0">
+      <div class="orbit hero" aria-hidden="true"><canvas id="ob-ring"></canvas><img src="vela.png" alt="" width="96" height="96"></div>
+      <p class="hello">Welcome</p>
+      <h2>Hi, I’m Vela</h2>
+      <p class="ob-text">Your AI study buddy. I answer questions, read your photos and documents, make quizzes and flashcards, and I even work without internet.</p>
+      <button type="button" class="button accent wide" data-ob-next>Let’s set up <svg class="i"><use href="#i-next"/></svg></button>
+    </div>
+    <div class="ob-step" data-step="1" hidden>
+      <span class="tile-icon t1 big"><svg class="i"><use href="#i-user"/></svg></span>
+      <h2>What should I call you?</h2>
+      <input id="ob-name" class="ob-input" type="text" maxlength="40" placeholder="Your name" autocomplete="off">
+      <button type="button" class="button accent wide" data-ob-next>Next <svg class="i"><use href="#i-next"/></svg></button>
+      <button type="button" class="link" data-ob-next>Skip</button>
+    </div>
+    <div class="ob-step" data-step="2" hidden>
+      <span class="tile-icon t5 big"><svg class="i"><use href="#i-chip"/></svg></span>
+      <h2>Pick my offline brain</h2>
+      <p class="ob-text" id="ob-phone">I download it once, then I work anywhere, even with no internet.</p>
+      <div id="ob-models" class="model-list"></div>
+      <div class="row-between ob-wifi"><span class="switch-label"><svg class="i"><use href="#i-wifi"/></svg>Download only on Wi‑Fi</span><label class="switch"><input id="ob-wifi" type="checkbox" checked><span></span></label></div>
+      <button id="ob-download" type="button" class="button accent wide"><svg class="i"><use href="#i-download"/></svg>Download &amp; continue</button>
+      <button id="ob-online" type="button" class="link">I have a Gemini key (online only)</button>
+      <div id="ob-key-box" class="ob-key" hidden>
+        <input id="ob-key" class="ob-input" type="password" maxlength="256" placeholder="Paste your Gemini API key" autocomplete="off" spellcheck="false">
+        <button id="ob-key-save" type="button" class="button quiet wide">Use online AI</button>
+        <p class="hint">Free from aistudio.google.com → Get API key.</p>
+      </div>
+      <button type="button" class="link" data-ob-next>Skip for now</button>
+    </div>
+    <div class="ob-step" data-step="3" hidden>
+      <span class="tile-icon t3 big"><svg class="i"><use href="#i-check"/></svg></span>
+      <h2 id="ob-done-title">You’re all set!</h2>
+      <p class="ob-text" id="ob-done-text">Your offline AI is downloading. I’ll tell you when it’s ready.</p>
+      <div class="ob-tips">
+        <p><svg class="i"><use href="#i-camera"/></svg>Snap a photo of homework and ask</p>
+        <p><svg class="i"><use href="#i-file"/></svg>Add a PDF or slides and ask about them</p>
+        <p><svg class="i"><use href="#i-grid"/></svg>Tap the grid for every tool</p>
+      </div>
+      <button id="ob-finish" type="button" class="button accent wide">Start chatting <svg class="i"><use href="#i-next"/></svg></button>
+    </div>
+    <div class="ob-dots" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+  </section>
+</body>
+</html>
