@@ -1422,6 +1422,7 @@ window.velaReceive = (event) => {
       if (event.value > 0.55) pulse(0.6);
       break;
     case 'update':
+      if (window.VelaAccount && VelaAccount.offerUpdate) VelaAccount.offerUpdate(event.version, () => native && native.update());
       byId('update-title').textContent = `Vela ${event.version} is ready`;
       byId('update-note').textContent = (event.notes || '').split('\n').map((l) => l.replace(/^[-*#\s]+/, '').trim()).find(Boolean) || 'New features and fixes';
       byId('update-go').disabled = false;

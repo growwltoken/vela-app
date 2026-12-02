@@ -234,10 +234,22 @@
     configured,
     /** Runs ready() once this person may use Vela (at once when accounts aren't set up yet). */
     gate(ready) {
+      try { if (window.VelaAndroid && window.VelaAndroid.pageUp) window.VelaAndroid.pageUp(); } catch (e) { /* older bridge */ }
       if (!configured()) { ready(); return; }
       onReady = ready;
       build();
       check();
+    },
+    /** A new Vela is ready: offer it on the sign-in screens too (they cover the app's own update banner). */
+    offerUpdate(version, go) {
+      if (!overlay || overlay.hidden || overlay.querySelector('.acc-update')) return;
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'button quiet wide acc-update';
+      b.textContent = `✨ Update to Vela ${version}`;
+      b.addEventListener('click', () => { b.disabled = true; b.textContent = 'Downloading the update…'; go(); });
+      overlay.querySelectorAll('.ob-step').forEach((step) => step.append(b.cloneNode(true)));
+      overlay.querySelectorAll('.acc-update').forEach((x) => x.addEventListener('click', () => { x.disabled = true; x.textContent = 'Downloading the update…'; go(); }));
     },
     email: () => (session ? session.email : ''),
     isAdmin: () => admin,
